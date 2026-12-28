@@ -1,0 +1,78 @@
+/* Shared by every page */
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-display: block;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #000;
+  --ink: #e2f0ec;    /* headings, solid lines */
+  --text: #b5d0db;   /* paragraphs */
+  --steel: #86aec4;  /* dashed lines */
+  --font: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--ink);
+  font: 16.5px/1.5 var(--font);
+  letter-spacing: -.05em;
+  text-transform: uppercase;
+  overflow-x: clip;
+}
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+
+/* Hidden on screen, still there for screen readers and search engines */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Inner pages: Home wired to the page title */
+.page { width: min(720px, 100%); margin: 0 auto; padding: clamp(28px, 9svh, 88px) 24px 64px; }
+.trail {
+  display: flex;
+  align-items: center;
+  filter: drop-shadow(0 0 2px #a8dee680) drop-shadow(0 0 7px #5fa8c7bf);
+}
+.trail a, .trail h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 0;
+  font: inherit;
+  font-size: 24px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.trail a::before, .trail h1::before { content: ""; flex: none; border: 2px solid; }
+.trail a::before { width: 22px; height: 18px; }
+.trail h1::before { width: 24px; height: 24px; border-radius: 50%; }
+.trail a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.trail span { flex: 0 1 180px; min-width: 16px; height: 2px; margin-left: 12px; background: currentColor; }
+
+.body { margin-top: 28px; color: var(--text); }
+.body p { margin: 0 0 1em; max-width: 52ch; text-wrap: pretty; }
+
+/* Project list */
+.projects { list-style: none; margin: 0; padding: 0; }
+.projects li { padding: 0 0 40px; }
+.projects h2 { margin: 0; font: inherit; font-size: 20px; color: var(--ink); }
+.projects p { margin: 4px 0 0; }
+.projects img { margin-top: 14px; }
+
+/* Typing: letters appear one at a time. js/typing.js adds .typing and sets --d, each letter's start time */
+.typing .k { opacity: 0; animation: appear 1ms var(--d) forwards; }
+@keyframes appear { to { opacity: 1; } }
+
+@media (max-width: 480px) {
+  .trail a, .trail h1 { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
