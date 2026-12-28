@@ -41,20 +41,20 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .trail a, .trail h1 {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 10px;
   min-height: 44px;
   margin: 0;
   font: inherit;
   font-size: 24px;
-  white-space: nowrap;
+  white-space: pre;
   text-decoration: none;
 }
-.trail a::before, .trail h1::before { content: ""; flex: none; border: 2px solid; }
+.trail a::before, .trail h1::before { content: ""; flex: none; margin-right: 10px; border: 2px solid; }
 .trail a::before { width: 22px; height: 18px; }
 .trail h1::before { width: 24px; height: 24px; border-radius: 50%; }
 .trail a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-.trail span { flex: 0 1 180px; min-width: 16px; height: 2px; margin-left: 12px; background: currentColor; }
+.trail > span { flex: 0 1 180px; min-width: 16px; height: 2px; margin-left: 12px; background: currentColor; }
 
 .body { margin-top: 28px; color: var(--text); }
 .body p { margin: 0 0 1em; max-width: 52ch; text-wrap: pretty; }
